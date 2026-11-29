@@ -116,6 +116,45 @@
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+
+/* Mobile sizing pass: narrower reading measure, larger type and controls */
+@media (max-width: 700px) {
+  .main {
+    width: min(100%, 620px);
+    margin-inline: auto;
+    padding: 20px 20px 38px;
+  }
+  .topbar { gap: 12px; margin-bottom: 26px; }
+  .eyebrow { font-size: 12px; line-height: 1.45; letter-spacing: .14em; }
+  .page-head { margin-bottom: 22px; }
+  .page-head h1 { font-size: clamp(29px, 7vw, 34px); line-height: 1.12; margin: 9px 0 10px; }
+  .page-head p { font-size: 14px; line-height: 1.65; max-width: 48ch; }
+  .page-head .btn { width: 100%; min-height: 52px; font-size: 15px; }
+  .stats { gap: 12px; margin-bottom: 20px; }
+  .stat { padding: 16px; min-height: 132px; }
+  .stat-label { font-size: 13px; }
+  .stat-value { font-size: 29px; margin: 11px 0 5px; }
+  .stat-foot { font-size: 12px; line-height: 1.45; }
+  .card { padding: 17px; border-radius: 16px; }
+  .card-head h2 { font-size: 16px; }
+  .activity-row strong { font-size: 14px; }
+  .activity-row p { font-size: 12px; line-height: 1.5; }
+  .status { font-size: 11px; padding: 8px 10px; }
+  .avatar { width: 36px; height: 36px; }
+  .btn { font-size: 14px; min-height: 44px; }
+  .field { font-size: 14px; min-height: 46px; }
+  .form-group label { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .main { padding-inline: 17px; }
+  .stats { gap: 10px; }
+  .stat { padding: 14px; min-height: 126px; }
+  .stat-label { font-size: 12px; }
+  .stat-value { font-size: 27px; }
+  .stat-foot { font-size: 11px; }
+  .card { padding: 15px; }
+}
+
 </style>
 </head>
 <body>
