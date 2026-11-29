@@ -75,12 +75,53 @@
  .side-note{display:block;grid-column:1/-1;margin-top:12px}
 }
 
+
+/* WebIntel visual identity and UX refinement */
+.brand-mark{width:40px;height:40px;flex:none;border-radius:13px;background:linear-gradient(145deg,#153b38,#102522);border:1px solid #2b645a;box-shadow:0 5px 20px #4cc6aa20;display:grid;place-items:center}
+.brand-mark svg{width:30px;height:30px;display:block}
+.brand{gap:12px}
+.brand-name{font-size:14px;letter-spacing:.11em;font-weight:800}
+.brand-sub{font-size:9px;letter-spacing:.16em}
+.nav button{transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav button:hover{transform:translateX(2px)}
+.nav button.active{box-shadow:inset 2px 0 0 var(--accent);background:linear-gradient(90deg,#19352f,#17262c)}
+.btn,.icon-btn,.field{transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn{min-height:40px}
+.btn.primary{box-shadow:0 5px 18px #77d6c21a}
+.btn.primary:hover{background:#9be8d8;transform:translateY(-1px);box-shadow:0 8px 22px #77d6c233}
+.btn:focus-visible,.nav button:focus-visible,.icon-btn:focus-visible,.mobile-menu:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.field{min-height:42px}
+.field:focus{box-shadow:0 0 0 3px #77d6c21a}
+.stat,.card{box-shadow:0 10px 35px #00000012;transition:border-color .2s ease,transform .2s ease}
+.stat:hover{border-color:#38534f;transform:translateY(-2px)}
+.stat-value{font-variant-numeric:tabular-nums}
+.card-head h2{letter-spacing:.01em}
+.page-head h1{font-weight:760}
+.page-head p{max-width:660px}
+.activity-row{transition:background .15s ease}
+.activity-row:hover{background:#ffffff05}
+.pill{letter-spacing:.02em}
+.modal{box-shadow:0 28px 90px #000b}
+.modal-backdrop{backdrop-filter:blur(7px)}
+.toast{box-shadow:0 8px 30px #0005}
+@media(max-width:700px){
+ .brand-mark{width:38px;height:38px}
+ .brand-name{font-size:13px}
+ .nav button.active{box-shadow:inset 3px 0 0 var(--accent)}
+ .page-head{margin-bottom:18px}
+ .stat,.card{border-radius:14px}
+ .btn{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brand-mark">W</div><div><div class="brand-name">WEBINTEL</div><div class="brand-sub">RESEARCH WORKSPACE</div></div></div>
+ <div class="brand"><div class="brand-mark" aria-label="WebIntel logo"><svg viewBox="0 0 40 40" role="img" aria-hidden="true"><defs><linearGradient id="wiGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#B8F5E8"/><stop offset="1" stop-color="#48B7A2"/></linearGradient></defs><path d="M20 3.5 34.2 11.7v16.6L20 36.5 5.8 28.3V11.7L20 3.5Z" fill="none" stroke="url(#wiGrad)" stroke-width="2"/><path d="M11 13.2h5.1l3.9 12.1 3.1-8.5 3.1 8.5 3.8-12.1H34" transform="translate(-2 0)" fill="none" stroke="#E8FFF8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="2.1" fill="#8DE6D2"/></svg></div><div><div class="brand-name">WEBINTEL</div><div class="brand-sub">RESEARCH WORKSPACE</div></div></div>
  <button class="mobile-menu" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
  <nav class="nav" id="main-nav" aria-label="Main navigation">
   <button class="active" data-page="overview"><span class="ico">◫</span>Overview</button>
