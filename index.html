@@ -57,13 +57,32 @@
   .modal { padding: 16px; }
 }
 
+
+/* Collapsible hamburger navigation on compact screens */
+.mobile-menu{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:42px;height:40px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#121d25;color:var(--text)}
+.mobile-menu span{display:block;width:18px;height:2px;border-radius:2px;background:var(--accent);transition:transform .2s,opacity .2s}
+.sidebar.nav-open .mobile-menu span:first-child{transform:translateY(7px) rotate(45deg)}
+.sidebar.nav-open .mobile-menu span:nth-child(2){opacity:0}
+.sidebar.nav-open .mobile-menu span:last-child{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:700px){
+ .sidebar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0;padding:11px 14px}
+ .brand{margin:0}
+ .mobile-menu{display:flex}
+ .nav{display:none;grid-column:1/-1;width:100%;padding-top:12px;margin-top:11px;border-top:1px solid var(--line);gap:5px;flex-direction:column;overflow:visible}
+ .sidebar.nav-open .nav{display:flex}
+ .nav button{width:100%;padding:12px;border-radius:9px;font-size:13px}
+ .nav .ico{display:inline-block;width:20px}
+ .side-note{display:block;grid-column:1/-1;margin-top:12px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
  <div class="brand"><div class="brand-mark">W</div><div><div class="brand-name">WEBINTEL</div><div class="brand-sub">RESEARCH WORKSPACE</div></div></div>
- <nav class="nav" aria-label="Main navigation">
+ <button class="mobile-menu" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+ <nav class="nav" id="main-nav" aria-label="Main navigation">
   <button class="active" data-page="overview"><span class="ico">◫</span>Overview</button>
   <button data-page="leads"><span class="ico">⌕</span>Research leads</button>
   <button data-page="evidence"><span class="ico">▤</span>Evidence log</button>
@@ -169,6 +188,15 @@ function download(name,content,type){const a=document.createElement('a'),url=URL
 function exportCSV(){const cols=['title','category','status','url','notes','updated'];const lines=[cols.join(','),...state.leads.map(x=>cols.map(k=>'"'+String(x[k]||'').replace(/"/g,'""')+'"').join(','))];download('webintel-leads.csv',lines.join('\n'),'text/csv');toast('CSV exported')}
 function exportJSON(){download('webintel-backup.json',JSON.stringify(state,null,2),'application/json');toast('Backup exported')}
 function importJSON(input){const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.leads)||!Array.isArray(d.evidence)||!Array.isArray(d.checks))throw Error();if(!confirm('Replace current browser workspace with this backup?'))return;state=d;save();toast('Backup imported')}catch(e){alert('This file is not a valid WebIntel backup.')}input.value=''};reader.readAsText(file)}
+
+const menuToggle=document.getElementById('menu-toggle');
+const sidebar=document.querySelector('.sidebar');
+menuToggle?.addEventListener('click',()=>{
+ const open=sidebar.classList.toggle('nav-open');
+ menuToggle.setAttribute('aria-expanded',String(open));
+ menuToggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+});
+
 renderAll();
 </script>
 </body></html>
